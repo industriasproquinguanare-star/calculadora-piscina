@@ -2,6 +2,7 @@
 let selectedCategory = '';
 let selectedVolumeMethod = '';
 let selectedShape = '';
+let navigationHistory = ['step1']; // Historial de navegación
 
 // Textos de ayuda
 const helpTexts = {
@@ -38,6 +39,7 @@ document.addEventListener('DOMContentLoaded', function() {
     document.querySelectorAll('.category-btn').forEach(btn => {
         btn.addEventListener('click', function() {
             selectedCategory = this.dataset.category;
+            addToHistory('step2');
             showStep('step2');
         });
     });
@@ -47,8 +49,10 @@ document.addEventListener('DOMContentLoaded', function() {
         btn.addEventListener('click', function() {
             selectedVolumeMethod = this.dataset.method;
             if (selectedVolumeMethod === 'direct') {
+                addToHistory('step3a');
                 showStep('step3a');
             } else {
+                addToHistory('step3b');
                 showStep('step3b');
             }
         });
@@ -59,8 +63,10 @@ document.addEventListener('DOMContentLoaded', function() {
         btn.addEventListener('click', function() {
             selectedShape = this.dataset.shape;
             if (selectedShape === 'rectangular') {
+                addToHistory('step4a');
                 showStep('step4a');
             } else {
+                addToHistory('step4b');
                 showStep('step4b');
             }
         });
@@ -81,6 +87,49 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 });
+
+// Funciones de navegación
+function addToHistory(stepId) {
+    navigationHistory.push(stepId);
+}
+
+function goBack(targetStep) {
+    // Limpiar campos si es necesario
+    clearInputs();
+    
+    // Actualizar historial
+    const targetIndex = navigationHistory.indexOf(targetStep);
+    if (targetIndex !== -1) {
+        navigationHistory = navigationHistory.slice(0, targetIndex + 1);
+    }
+    
+    showStep(targetStep);
+}
+
+function goBackFromResults() {
+    // Determinar a qué paso regresar basado en el método seleccionado
+    if (selectedVolumeMethod === 'direct') {
+        goBack('step3a');
+    } else if (selectedShape === 'rectangular') {
+        goBack('step4a');
+    } else if (selectedShape === 'circular') {
+        goBack('step4b');
+    } else {
+        goBack('step3b');
+    }
+}
+
+function clearInputs() {
+    // Limpiar solo los campos del paso actual para permitir correcciones
+    const currentStep = document.querySelector('.step.active');
+    if (currentStep) {
+        const inputs = currentStep.querySelectorAll('input[type="number"]');
+        inputs.forEach(input => {
+            input.style.borderColor = '#e2e8f0';
+            input.style.backgroundColor = '#f7fafc';
+        });
+    }
+}
 
 // Función para mostrar pasos
 function showStep(stepId) {
@@ -188,6 +237,8 @@ function displayResults(volume) {
     document.getElementById('copper-dose').textContent = copperDose.toLocaleString() + ' g';
     document.getElementById('aluminum-dose').textContent = aluminumDose.toLocaleString() + ' g';
     
+    // Añadir al historial y mostrar resultados
+    addToHistory('results');
     showStep('results');
 }
 
@@ -197,6 +248,9 @@ function restartCalculator() {
     selectedCategory = '';
     selectedVolumeMethod = '';
     selectedShape = '';
+    
+    // Resetear historial de navegación
+    navigationHistory = ['step1'];
     
     // Limpiar inputs
     document.querySelectorAll('input[type="number"]').forEach(input => {

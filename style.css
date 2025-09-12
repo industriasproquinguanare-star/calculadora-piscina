@@ -61,6 +61,48 @@ header p {
     }
 }
 
+/* Headers de pasos con botón de regreso */
+.step-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 25px;
+    gap: 15px;
+}
+
+.step-header h2 {
+    margin: 0;
+    flex: 1;
+}
+
+/* Botón de regreso */
+.btn-back {
+    background: linear-gradient(145deg, #718096, #4a5568);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 8px rgba(74, 85, 104, 0.3);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 100px;
+}
+
+.btn-back:hover {
+    background: linear-gradient(145deg, #4a5568, #2d3748);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(74, 85, 104, 0.4);
+}
+
+.btn-back:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(74, 85, 104, 0.3);
+}
+
 .step h2 {
     text-align: center;
     margin-bottom: 30px;
@@ -431,6 +473,25 @@ footer p {
     .step h2 {
         font-size: 1.6rem;
         margin-bottom: 20px;
+    }
+    
+    .step-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+    
+    .step-header h2 {
+        text-align: center;
+        width: 100%;
+    }
+    
+    .btn-back {
+        padding: 8px 12px;
+        font-size: 0.85rem;
+        min-width: 90px;
+        align-self: flex-start;
     }
     
     .category-buttons, .volume-buttons, .shape-buttons {

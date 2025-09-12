@@ -67,7 +67,10 @@
 
         <!-- Paso 2: Selección de método de cálculo -->
         <div id="step2" class="step">
-            <h2>Paso 2: ¿Cómo quieres calcular el volumen?</h2>
+            <div class="step-header">
+                <button class="btn-back" onclick="goBack('step1')">← Regresar</button>
+                <h2>Paso 2: ¿Cómo quieres calcular el volumen?</h2>
+            </div>
             <div class="volume-buttons">
                 <button class="btn-3d volume-btn" data-method="direct">
                     <div class="btn-content">
@@ -88,7 +91,10 @@
 
         <!-- Paso 3a: Volumen directo -->
         <div id="step3a" class="step">
-            <h2>Paso 3: Ingresa el volumen de tu piscina</h2>
+            <div class="step-header">
+                <button class="btn-back" onclick="goBack('step2')">← Regresar</button>
+                <h2>Paso 3: Ingresa el volumen de tu piscina</h2>
+            </div>
             <div class="input-group">
                 <label for="volume-direct">Volumen en litros:</label>
                 <input type="number" id="volume-direct" placeholder="Ej: 50000" min="1">
@@ -99,7 +105,10 @@
 
         <!-- Paso 3b: Selección de forma de piscina -->
         <div id="step3b" class="step">
-            <h2>Paso 3: Selecciona la forma de tu piscina</h2>
+            <div class="step-header">
+                <button class="btn-back" onclick="goBack('step2')">← Regresar</button>
+                <h2>Paso 3: Selecciona la forma de tu piscina</h2>
+            </div>
             <div class="shape-buttons">
                 <button class="btn-3d shape-btn" data-shape="rectangular">
                     <div class="btn-content">
@@ -120,7 +129,10 @@
 
         <!-- Paso 4a: Medidas rectangulares -->
         <div id="step4a" class="step">
-            <h2>Paso 4: Ingresa las medidas de tu piscina rectangular</h2>
+            <div class="step-header">
+                <button class="btn-back" onclick="goBack('step3b')">← Regresar</button>
+                <h2>Paso 4: Ingresa las medidas de tu piscina rectangular</h2>
+            </div>
             <div class="measurements-grid">
                 <div class="input-group">
                     <label for="length">Largo (metros):</label>
@@ -143,7 +155,10 @@
 
         <!-- Paso 4b: Medidas circulares -->
         <div id="step4b" class="step">
-            <h2>Paso 4: Ingresa las medidas de tu piscina redonda</h2>
+            <div class="step-header">
+                <button class="btn-back" onclick="goBack('step3b')">← Regresar</button>
+                <h2>Paso 4: Ingresa las medidas de tu piscina redonda</h2>
+            </div>
             <div class="measurements-grid">
                 <div class="input-group">
                     <label for="diameter">Diámetro (metros):</label>
@@ -161,7 +176,10 @@
 
         <!-- Resultados -->
         <div id="results" class="step">
-            <h2>Resultados del Cálculo</h2>
+            <div class="step-header">
+                <button class="btn-back" onclick="goBackFromResults()">← Regresar</button>
+                <h2>Resultados del Cálculo</h2>
+            </div>
             <div class="results-container">
                 <div class="volume-display">
                     <h3>Volumen de tu piscina:</h3>
@@ -197,9 +215,14 @@
         </div>
     </div>
 
-    <footer>
-        <p>Hecho por <strong>Industrias Proquin</strong> con ayuda de la IA</p>
-    </footer>
+      <footer>
+            <div class="footer-content">
+                <p><i class="fas fa-industry"></i> Hecho por <strong>Industrias Proquin</strong> con ayuda de la IA</p>
+                <div class="footer-links">
+                    <span>© 2025 Industrias Proquin</span>
+                </div>
+            </div>
+        </footer>
 
     <script src="script.js"></script>
 </body>
