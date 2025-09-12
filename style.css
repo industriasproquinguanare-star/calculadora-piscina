@@ -1,0 +1,781 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    color: #333;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    min-height: calc(100vh - 80px);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 40px;
+    color: white;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+header p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+.step {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    display: none;
+    animation: slideIn 0.5s ease-out;
+}
+
+.step.active {
+    display: block;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.step h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #4a5568;
+    font-size: 1.8rem;
+}
+
+/* Botones 3D */
+.btn-3d {
+    background: linear-gradient(145deg, #4299e1, #3182ce);
+    border: none;
+    border-radius: 15px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 
+        0 8px 15px rgba(66, 153, 225, 0.3),
+        inset 0 1px 0 rgba(255,255,255,0.2);
+    position: relative;
+    overflow: hidden;
+    color: white;
+    font-weight: 600;
+    min-height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.btn-3d:hover {
+    transform: translateY(-3px);
+    box-shadow: 
+        0 12px 25px rgba(66, 153, 225, 0.4),
+        inset 0 1px 0 rgba(255,255,255,0.3);
+}
+
+.btn-3d:active {
+    transform: translateY(-1px);
+    box-shadow: 
+        0 5px 10px rgba(66, 153, 225, 0.3),
+        inset 0 1px 0 rgba(255,255,255,0.2);
+}
+
+.btn-3d::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+}
+
+.btn-3d:hover::before {
+    left: 100%;
+}
+
+/* Botones de categoría */
+.category-buttons, .volume-buttons, .shape-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.category-btn, .volume-btn, .shape-btn {
+    position: relative;
+}
+
+.category-btn[data-category="mantenimiento"] {
+    background: linear-gradient(145deg, #48bb78, #38a169);
+}
+
+.category-btn[data-category="limpieza"] {
+    background: linear-gradient(145deg, #ed8936, #dd6b20);
+}
+
+.volume-btn[data-method="direct"] {
+    background: linear-gradient(145deg, #9f7aea, #805ad5);
+}
+
+.volume-btn[data-method="calculate"] {
+    background: linear-gradient(145deg, #4299e1, #3182ce);
+}
+
+.shape-btn[data-shape="rectangular"] {
+    background: linear-gradient(145deg, #38b2ac, #319795);
+}
+
+.shape-btn[data-shape="circular"] {
+    background: linear-gradient(145deg, #ed64a6, #d53f8c);
+}
+
+.btn-content h3 {
+    font-size: 1.3rem;
+    margin-bottom: 8px;
+}
+
+.btn-content p {
+    font-size: 0.9rem;
+    opacity: 0.9;
+    font-weight: normal;
+}
+
+/* Iconos de ayuda */
+.help-icon {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 25px;
+    height: 25px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.help-icon:hover {
+    background: rgba(255,255,255,0.3);
+    transform: scale(1.1);
+}
+
+/* Campos de entrada */
+.input-group {
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #4a5568;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background: #f7fafc;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: #4299e1;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1);
+}
+
+.input-group .help-icon {
+    position: absolute;
+    top: 35px;
+    right: 15px;
+    background: #e2e8f0;
+    color: #4a5568;
+}
+
+.measurements-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+/* Botón de calcular */
+.calculate-btn, .restart-btn {
+    width: 100%;
+    background: linear-gradient(145deg, #48bb78, #38a169);
+    font-size: 1.2rem;
+    padding: 15px;
+    margin-top: 20px;
+}
+
+.restart-btn {
+    background: linear-gradient(145deg, #4299e1, #3182ce);
+    margin-top: 30px;
+}
+
+/* Resultados */
+.results-container {
+    text-align: center;
+}
+
+.volume-display {
+    background: linear-gradient(145deg, #edf2f7, #e2e8f0);
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+}
+
+.volume-display h3 {
+    color: #4a5568;
+    margin-bottom: 10px;
+}
+
+.volume-display span {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #2d3748;
+}
+
+.doses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.dose-card {
+    background: linear-gradient(145deg, #f7fafc, #edf2f7);
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.dose-card h4 {
+    color: #4a5568;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+.dose-amount {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #2d3748;
+}
+
+.disclaimer {
+    background: #fed7d7;
+    border: 2px solid #fc8181;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.disclaimer p {
+    color: #742a2a;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* Tooltip */
+.tooltip {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0,0,0,0.9);
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    max-width: 300px;
+    z-index: 1000;
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.tooltip.show {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.tooltip-content {
+    position: relative;
+}
+
+.tooltip-close {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    background: #e53e3e;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 25px;
+    height: 25px;
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+}
+
+/* Footer */
+footer {
+    background: rgba(0,0,0,0.2);
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: auto;
+}
+
+footer p {
+    font-size: 0.9rem;
+}
+
+/* Responsive Design - Optimizado para todos los dispositivos */
+
+/* Tablets y pantallas medianas */
+@media (max-width: 1024px) {
+    .container {
+        max-width: 90%;
+        padding: 20px 15px;
+    }
+    
+    header h1 {
+        font-size: 2.2rem;
+    }
+    
+    .step {
+        padding: 25px;
+        margin-bottom: 15px;
+    }
+    
+    .btn-3d {
+        min-height: 110px;
+        padding: 18px;
+    }
+    
+    .btn-content h3 {
+        font-size: 1.2rem;
+    }
+    
+    .measurements-grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+    }
+}
+
+/* Móviles grandes y tablets pequeñas */
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+        max-width: 95%;
+    }
+    
+    header {
+        margin-bottom: 25px;
+    }
+    
+    header h1 {
+        font-size: 1.9rem;
+        margin-bottom: 8px;
+    }
+    
+    header p {
+        font-size: 1rem;
+    }
+    
+    .step {
+        padding: 20px 15px;
+        border-radius: 15px;
+        margin-bottom: 15px;
+    }
+    
+    .step h2 {
+        font-size: 1.6rem;
+        margin-bottom: 20px;
+    }
+    
+    .category-buttons, .volume-buttons, .shape-buttons {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .measurements-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .doses-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .btn-3d {
+        min-height: 90px;
+        padding: 15px 12px;
+        border-radius: 12px;
+    }
+    
+    .btn-content h3 {
+        font-size: 1.1rem;
+        margin-bottom: 6px;
+    }
+    
+    .btn-content p {
+        font-size: 0.85rem;
+        line-height: 1.3;
+    }
+    
+    .input-group {
+        margin-bottom: 15px;
+    }
+    
+    .input-group label {
+        font-size: 0.95rem;
+        margin-bottom: 6px;
+    }
+    
+    .input-group input {
+        padding: 14px 12px;
+        font-size: 1rem;
+        border-radius: 8px;
+    }
+    
+    .volume-display {
+        padding: 15px;
+        margin-bottom: 20px;
+    }
+    
+    .volume-display h3 {
+        font-size: 1.1rem;
+        margin-bottom: 8px;
+    }
+    
+    .volume-display span {
+        font-size: 1.6rem;
+    }
+    
+    .dose-card {
+        padding: 15px;
+        border-radius: 12px;
+    }
+    
+    .dose-card h4 {
+        font-size: 1rem;
+        margin-bottom: 8px;
+    }
+    
+    .dose-amount {
+        font-size: 1.5rem;
+    }
+    
+    .disclaimer {
+        padding: 15px;
+        margin-bottom: 15px;
+        border-radius: 8px;
+    }
+    
+    .disclaimer p {
+        font-size: 0.9rem;
+        line-height: 1.4;
+    }
+    
+    .calculate-btn, .restart-btn {
+        padding: 12px;
+        font-size: 1.1rem;
+        border-radius: 12px;
+    }
+    
+    footer {
+        padding: 15px;
+    }
+    
+    footer p {
+        font-size: 0.85rem;
+    }
+}
+
+/* Móviles pequeños */
+@media (max-width: 480px) {
+    .container {
+        padding: 8px;
+        max-width: 98%;
+    }
+    
+    header h1 {
+        font-size: 1.7rem;
+        line-height: 1.2;
+    }
+    
+    header p {
+        font-size: 0.9rem;
+    }
+    
+    .step {
+        padding: 15px 12px;
+        border-radius: 12px;
+    }
+    
+    .step h2 {
+        font-size: 1.4rem;
+        margin-bottom: 15px;
+        line-height: 1.3;
+    }
+    
+    .btn-3d {
+        min-height: 80px;
+        padding: 12px 10px;
+        border-radius: 10px;
+    }
+    
+    .btn-content h3 {
+        font-size: 1rem;
+        margin-bottom: 4px;
+    }
+    
+    .btn-content p {
+        font-size: 0.8rem;
+        line-height: 1.2;
+    }
+    
+    .help-icon {
+        width: 22px;
+        height: 22px;
+        font-size: 12px;
+        top: 8px;
+        right: 8px;
+    }
+    
+    .input-group input {
+        padding: 12px 10px;
+        font-size: 0.95rem;
+    }
+    
+    .input-group .help-icon {
+        top: 32px;
+        right: 12px;
+    }
+    
+    .volume-display {
+        padding: 12px;
+    }
+    
+    .volume-display h3 {
+        font-size: 1rem;
+    }
+    
+    .volume-display span {
+        font-size: 1.4rem;
+    }
+    
+    .dose-card {
+        padding: 12px;
+    }
+    
+    .dose-card h4 {
+        font-size: 0.9rem;
+    }
+    
+    .dose-amount {
+        font-size: 1.3rem;
+    }
+    
+    .disclaimer {
+        padding: 12px;
+    }
+    
+    .disclaimer p {
+        font-size: 0.85rem;
+    }
+    
+    .tooltip {
+        max-width: 280px;
+        padding: 12px;
+        font-size: 0.9rem;
+    }
+    
+    .tooltip-close {
+        width: 22px;
+        height: 22px;
+        font-size: 14px;
+    }
+    
+    footer p {
+        font-size: 0.8rem;
+    }
+}
+
+/* Pantallas muy pequeñas */
+@media (max-width: 360px) {
+    .container {
+        padding: 5px;
+    }
+    
+    header h1 {
+        font-size: 1.5rem;
+    }
+    
+    .step {
+        padding: 12px 10px;
+    }
+    
+    .step h2 {
+        font-size: 1.3rem;
+    }
+    
+    .btn-3d {
+        min-height: 75px;
+        padding: 10px 8px;
+    }
+    
+    .btn-content h3 {
+        font-size: 0.95rem;
+    }
+    
+    .btn-content p {
+        font-size: 0.75rem;
+    }
+    
+    .tooltip {
+        max-width: 250px;
+        padding: 10px;
+    }
+}
+
+/* Pantallas grandes (escritorio) */
+@media (min-width: 1200px) {
+    .container {
+        max-width: 900px;
+    }
+    
+    header h1 {
+        font-size: 3rem;
+    }
+    
+    header p {
+        font-size: 1.3rem;
+    }
+    
+    .step {
+        padding: 40px;
+        border-radius: 25px;
+    }
+    
+    .step h2 {
+        font-size: 2rem;
+        margin-bottom: 35px;
+    }
+    
+    .btn-3d {
+        min-height: 140px;
+        padding: 25px;
+        border-radius: 18px;
+    }
+    
+    .btn-content h3 {
+        font-size: 1.4rem;
+        margin-bottom: 10px;
+    }
+    
+    .btn-content p {
+        font-size: 1rem;
+    }
+    
+    .measurements-grid {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+    }
+    
+    .doses-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+    }
+    
+    .input-group input {
+        padding: 15px 18px;
+        font-size: 1.1rem;
+    }
+    
+    .volume-display {
+        padding: 25px;
+    }
+    
+    .volume-display span {
+        font-size: 2.2rem;
+    }
+    
+    .dose-card {
+        padding: 25px;
+    }
+    
+    .dose-amount {
+        font-size: 2rem;
+    }
+    
+    .disclaimer {
+        padding: 25px;
+    }
+}
+
+/* Mejoras para interacción táctil */
+@media (hover: none) and (pointer: coarse) {
+    .btn-3d {
+        min-height: 85px;
+    }
+    
+    .help-icon {
+        width: 28px;
+        height: 28px;
+        font-size: 14px;
+    }
+    
+    .input-group input {
+        padding: 16px 14px;
+        font-size: 16px; /* Evita zoom en iOS */
+    }
+    
+    .tooltip-close {
+        width: 28px;
+        height: 28px;
+        font-size: 16px;
+    }
+}
+

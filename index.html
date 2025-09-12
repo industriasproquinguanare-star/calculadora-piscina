@@ -2,431 +2,206 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calculadora de Dosis para Piscina</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#667eea">
+    <title>Calculadora de Dosis para Piscinas - Industrias Proquin</title>
+    <link rel="stylesheet" href="style.css">
     <style>
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(-10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes slideUpFadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .animate-enter {
-            animation: slideUpFadeIn 0.6s ease-out forwards;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f0f9ff;
-            background-image: linear-gradient(to top, #e0f2fe 0%, #f0f9ff 100%);
-        }
-        .help-tooltip {
-            position: absolute;
-            display: none;
-            top: 100%;
-            left: 50%;
-            transform: translateX(-50%);
-            background-color: #1e40af; /* Dark blue */
-            color: white;
-            padding: 8px 12px;
-            border-radius: 6px;
-            font-size: 0.875rem;
-            width: max-content;
-            max-width: 250px;
-            z-index: 10;
-            margin-top: 8px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-        }
-        .help-icon:hover + .help-tooltip, .help-icon:focus + .help-tooltip {
-            display: block;
-        }
-        .card {
-            background-color: white;
-            border-radius: 16px;
-            padding: 24px;
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-            transition: all 0.3s ease-in-out;
-            animation: fadeIn 0.5s ease-out;
-            border: 1px solid rgba(255, 255, 255, 0.5);
-        }
-        .btn {
-            padding: 12px 24px;
-            border-radius: 8px;
-            font-weight: 600;
-            text-align: center;
-            transition: all 0.15s ease-in-out;
-            cursor: pointer;
-            border: none;
-            position: relative;
-            top: 0;
-        }
-        .btn-primary {
-            background-image: linear-gradient(to bottom, #3b82f6, #2563eb);
-            color: white;
-            border: 1px solid #1d4ed8;
-            box-shadow: 0 4px 0 0 #1d4ed8;
-        }
-        .btn-primary:hover {
-            background-image: linear-gradient(to bottom, #60a5fa, #3b82f6);
-            top: -2px;
-            box-shadow: 0 6px 0 0 #1d4ed8;
-        }
-        .btn-primary:active {
-            top: 2px;
-            box-shadow: 0 2px 0 0 #1d4ed8;
-        }
-
-        .btn-secondary {
-            background-color: #e0e7ff;
-            color: #3730a3;
-            box-shadow: 0 4px 0 0 #c7d2fe;
-        }
-        .btn-secondary:hover {
-            background-color: #c7d2fe;
-            top: -2px;
-            box-shadow: 0 6px 0 0 #a5b4fc;
-        }
-        .btn-secondary:active {
-            top: 2px;
-            box-shadow: 0 2px 0 0 #a5b4fc;
-        }
-
+        /* Prevenir zoom en iOS */
         input[type="number"] {
-            border: 1px solid #d1d5db;
-            border-radius: 8px;
-            padding: 10px 14px;
-            width: 100%;
-            transition: all 0.2s;
+            font-size: 16px !important;
         }
-         input[type="number"]:focus {
-            outline: none;
-            border-color: #2563eb;
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+        
+        /* Mejorar la experiencia táctil */
+        * {
+            -webkit-tap-highlight-color: transparent;
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            user-select: none;
         }
-        .radio-label {
-            display: inline-block;
-            border: 1px solid #d1d5db;
-            border-radius: 8px;
-            padding: 12px 20px;
-            cursor: pointer;
-            transition: all 0.2s;
-            width: 100%;
-            text-align: center;
-            background-color: #f9fafb;
+        
+        input, textarea {
+            -webkit-user-select: text;
+            user-select: text;
         }
-        input[type="radio"]:checked + .radio-label {
-            background-color: #dbeafe; /* Blue 100 */
-            border-color: #2563eb; /* Blue 600 */
-            color: #1e40af; /* Blue 800 */
-            font-weight: 600;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05) inset;
-        }
-        input[type="radio"] {
-           display: none;
-        }
-        .result-item {
-            transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
-        }
-        .result-item:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        
+        /* Optimización para pantallas de alta densidad */
+        @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+            .btn-3d {
+                box-shadow: 
+                    0 4px 8px rgba(66, 153, 225, 0.3),
+                    inset 0 0.5px 0 rgba(255,255,255,0.2);
+            }
         }
     </style>
 </head>
-<body class="flex items-center justify-center min-h-screen p-4">
+<body>
+    <div class="container">
+        <header>
+            <h1>Calculadora de Dosis para Piscinas</h1>
+            <p>Calcula las dosis exactas de químicos para tu piscina</p>
+        </header>
 
-    <main class="w-full max-w-2xl mx-auto">
-        <div class="card">
-            <!-- Header -->
-            <header class="text-center mb-8">
-                <h1 class="text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-indigo-600 pb-2">Calculadora para Piscina</h1>
-                <p class="text-gray-500 mt-2">Calcula la dosis exacta de químicos para tu piscina.</p>
-            </header>
-
-            <!-- Step 1: Treatment Type -->
-            <section id="step1">
-                <div class="flex items-center justify-center gap-2 mb-4">
-                    <h2 class="text-xl font-semibold text-gray-700">Paso 1: Elige el tipo de dosificación</h2>
-                    <div class="relative">
-                        <svg class="w-6 h-6 text-gray-400 cursor-pointer help-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 5.25h.008v.008H12v-.008Z" />
-                        </svg>
-                        <div class="help-tooltip">
-                            <b>Mantenimiento:</b> Tratamiento preventivo para piscinas con agua limpia.<br><br><b>Limpieza:</b> Tratamiento correctivo para piscinas con agua turbia o verde.
-                        </div>
+        <!-- Paso 1: Selección de categoría -->
+        <div id="step1" class="step active">
+            <h2>Paso 1: Selecciona el tipo de tratamiento</h2>
+            <div class="category-buttons">
+                <button class="btn-3d category-btn" data-category="mantenimiento">
+                    <div class="btn-content">
+                        <h3>Mantenimiento de Piscina</h3>
+                        <p>Para piscinas limpias con agua clara</p>
                     </div>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <button class="btn btn-primary text-lg" onclick="selectTreatment('maintenance')">
-                        Mantenimiento
-                    </button>
-                    <button class="btn btn-primary text-lg" onclick="selectTreatment('cleaning')">
-                        Limpieza
-                    </button>
-                </div>
-            </section>
-
-            <!-- Step 2: Pool Size -->
-            <section id="step2" class="hidden mt-6">
-                 <div class="flex items-center justify-center gap-2 mb-4">
-                    <h2 class="text-xl font-semibold text-gray-700">Paso 2: Define el tamaño de tu piscina</h2>
-                 </div>
-                <div class="grid grid-cols-2 gap-4 mb-4">
-                     <div>
-                        <input type="radio" id="inputByVolume" name="sizeMethod" value="volume" onchange="toggleSizeInput('volume')" checked>
-                        <label for="inputByVolume" class="radio-label">Ingresar Volumen</label>
+                    <div class="help-icon" data-help="mantenimiento">?</div>
+                </button>
+                <button class="btn-3d category-btn" data-category="limpieza">
+                    <div class="btn-content">
+                        <h3>Limpieza de Piscina</h3>
+                        <p>Para piscinas con agua turbia</p>
                     </div>
-                     <div>
-                        <input type="radio" id="inputByDimensions" name="sizeMethod" value="dimensions" onchange="toggleSizeInput('dimensions')">
-                        <label for="inputByDimensions" class="radio-label">Usar Medidas</label>
-                    </div>
-                </div>
-
-                <!-- Volume Input -->
-                <div id="volumeInput" class="space-y-2">
-                    <label for="poolVolume" class="font-medium text-gray-700">Volumen de la piscina (en litros)</label>
-                    <input type="number" id="poolVolume" placeholder="Ej: 50000" class="w-full">
-                </div>
-
-                <!-- Dimensions Input -->
-                <div id="dimensionsInput" class="hidden space-y-4">
-                    <div class="grid grid-cols-2 gap-4">
-                        <div>
-                            <input type="radio" id="shapeRectangular" name="poolShape" value="rectangular" onchange="toggleShapeInputs('rectangular')" checked>
-                            <label for="shapeRectangular" class="radio-label">Rectangular</label>
-                        </div>
-                        <div>
-                            <input type="radio" id="shapeRound" name="poolShape" value="round" onchange="toggleShapeInputs('round')">
-                            <label for="shapeRound" class="radio-label">Redonda</label>
-                        </div>
-                    </div>
-
-                    <div id="rectangularInputs" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                        <div>
-                            <label for="poolLength" class="block text-sm font-medium text-gray-700 mb-1">Largo (m)</label>
-                            <input type="number" id="poolLength" placeholder="Ej: 8">
-                        </div>
-                        <div>
-                            <label for="poolWidth" class="block text-sm font-medium text-gray-700 mb-1">Ancho (m)</label>
-                            <input type="number" id="poolWidth" placeholder="Ej: 4">
-                        </div>
-                        <div>
-                            <label for="poolDepthRect" class="block text-sm font-medium text-gray-700 mb-1">Profundidad (m)</label>
-                            <input type="number" id="poolDepthRect" placeholder="Ej: 1.5">
-                        </div>
-                    </div>
-
-                    <div id="roundInputs" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                            <label for="poolDiameter" class="block text-sm font-medium text-gray-700 mb-1">Diámetro (m)</label>
-                            <input type="number" id="poolDiameter" placeholder="Ej: 5">
-                        </div>
-                        <div>
-                            <label for="poolDepthRound" class="block text-sm font-medium text-gray-700 mb-1">Profundidad (m)</label>
-                            <input type="number" id="poolDepthRound" placeholder="Ej: 1.5">
-                        </div>
-                    </div>
-                </div>
-                 <button class="btn btn-primary w-full mt-6 text-lg" onclick="calculateDosage()">Calcular Dosis</button>
-            </section>
-            
-            <!-- Step 3: Results -->
-            <section id="results" class="hidden mt-6 text-center">
-                <h2 class="text-2xl font-bold text-gray-800 mb-2">¡Cálculo Listo!</h2>
-                <p class="text-gray-600 mb-2">Para una piscina de <b id="finalVolume"></b> litros en modo <b id="finalTreatment"></b>, necesitas:</p>
-                <div class="space-y-3 mt-6 text-left max-w-md mx-auto">
-                    <div class="flex justify-between items-center bg-blue-50 p-4 rounded-lg result-item">
-                        <span class="font-semibold text-blue-800">Cloro Granulado:</span>
-                        <span id="cloroResult" class="font-bold text-lg text-blue-900"></span>
-                    </div>
-                    <div class="flex justify-between items-center bg-green-50 p-4 rounded-lg result-item">
-                        <span class="font-semibold text-green-800">Sulfato de Cobre:</span>
-                        <span id="cobreResult" class="font-bold text-lg text-green-900"></span>
-                    </div>
-                    <div class="flex justify-between items-center bg-indigo-50 p-4 rounded-lg result-item">
-                        <span class="font-semibold text-indigo-800">Sulfato de Aluminio:</span>
-                        <span id="aluminioResult" class="font-bold text-lg text-indigo-900"></span>
-                    </div>
-                </div>
-                
-                <!-- Disclaimer Note -->
-                <div class="mt-6 bg-yellow-50 border-l-4 border-yellow-400 text-yellow-800 p-4 rounded-md text-left max-w-md mx-auto">
-                    <div class="flex">
-                        <div class="flex-shrink-0">
-                            <svg class="h-5 w-5 text-yellow-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                                <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.21 3.03-1.742 3.03H4.42c-1.532 0-2.492-1.696-1.742-3.03l5.58-9.92zM10 13a1 1 0 110-2 1 1 0 010 2zm-1-8a1 1 0 011-1h.008a1 1 0 011 1v3.667a1 1 0 01-2 0V5z" clip-rule="evenodd" />
-                            </svg>
-                        </div>
-                        <div class="ml-3">
-                            <p class="text-sm">
-                                <strong class="font-semibold">Nota Importante:</strong> Las cantidades mostradas son una guía de referencia. La dosis exacta puede variar por factores como el clima, la temperatura y el uso de la piscina. Verifique los niveles del agua y ajuste la dosis si es necesario.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <button class="btn btn-secondary mt-8" onclick="resetApp()">Calcular de Nuevo</button>
-            </section>
-
+                    <div class="help-icon" data-help="limpieza">?</div>
+                </button>
+            </div>
         </div>
-        <footer class="text-center mt-4">
-            <p class="text-sm text-gray-500">Hecho por <b>Industrias Proquin</b> con ayuda de la IA.</p>
-        </footer>
-    </main>
 
-    <script>
-        // Store the state of the application
-        let state = {
-            treatmentType: null, // 'maintenance' or 'cleaning'
-        };
+        <!-- Paso 2: Selección de método de cálculo -->
+        <div id="step2" class="step">
+            <h2>Paso 2: ¿Cómo quieres calcular el volumen?</h2>
+            <div class="volume-buttons">
+                <button class="btn-3d volume-btn" data-method="direct">
+                    <div class="btn-content">
+                        <h3>Volumen Directo</h3>
+                        <p>Ya conozco el volumen en litros</p>
+                    </div>
+                    <div class="help-icon" data-help="volumen-directo">?</div>
+                </button>
+                <button class="btn-3d volume-btn" data-method="calculate">
+                    <div class="btn-content">
+                        <h3>Calcular por Medidas</h3>
+                        <p>Ingresaré las dimensiones</p>
+                    </div>
+                    <div class="help-icon" data-help="calcular-medidas">?</div>
+                </button>
+            </div>
+        </div>
 
-        const DOSAGES = {
-            maintenance: {
-                cloro: 5,   // 5g per 1000L
-                cobre: 1,   // 1g per 1000L
-                aluminio: 10 // 10g per 1000L
-            },
-            cleaning: {
-                cloro: 10,  // 10g per 1000L
-                cobre: 2,   // 2g per 1000L
-                aluminio: 15 // 15g per 1000L
-            }
-        };
+        <!-- Paso 3a: Volumen directo -->
+        <div id="step3a" class="step">
+            <h2>Paso 3: Ingresa el volumen de tu piscina</h2>
+            <div class="input-group">
+                <label for="volume-direct">Volumen en litros:</label>
+                <input type="number" id="volume-direct" placeholder="Ej: 50000" min="1">
+                <div class="help-icon" data-help="volumen-litros">?</div>
+            </div>
+            <button class="btn-3d calculate-btn" onclick="calculateDoses()">Calcular Dosis</button>
+        </div>
 
-        // UI Elements
-        const step1 = document.getElementById('step1');
-        const step2 = document.getElementById('step2');
-        const results = document.getElementById('results');
+        <!-- Paso 3b: Selección de forma de piscina -->
+        <div id="step3b" class="step">
+            <h2>Paso 3: Selecciona la forma de tu piscina</h2>
+            <div class="shape-buttons">
+                <button class="btn-3d shape-btn" data-shape="rectangular">
+                    <div class="btn-content">
+                        <h3>Piscina Rectangular</h3>
+                        <p>Forma cuadrada o rectangular</p>
+                    </div>
+                    <div class="help-icon" data-help="rectangular">?</div>
+                </button>
+                <button class="btn-3d shape-btn" data-shape="circular">
+                    <div class="btn-content">
+                        <h3>Piscina Redonda</h3>
+                        <p>Forma circular u ovalada</p>
+                    </div>
+                    <div class="help-icon" data-help="circular">?</div>
+                </button>
+            </div>
+        </div>
 
-        function selectTreatment(type) {
-            state.treatmentType = type;
-            step1.classList.add('hidden');
-            step2.classList.remove('hidden');
-            step2.classList.add('animate-enter');
-        }
+        <!-- Paso 4a: Medidas rectangulares -->
+        <div id="step4a" class="step">
+            <h2>Paso 4: Ingresa las medidas de tu piscina rectangular</h2>
+            <div class="measurements-grid">
+                <div class="input-group">
+                    <label for="length">Largo (metros):</label>
+                    <input type="number" id="length" placeholder="Ej: 8" min="0.1" step="0.1">
+                    <div class="help-icon" data-help="largo">?</div>
+                </div>
+                <div class="input-group">
+                    <label for="width">Ancho (metros):</label>
+                    <input type="number" id="width" placeholder="Ej: 4" min="0.1" step="0.1">
+                    <div class="help-icon" data-help="ancho">?</div>
+                </div>
+                <div class="input-group">
+                    <label for="depth-rect">Profundidad promedio (metros):</label>
+                    <input type="number" id="depth-rect" placeholder="Ej: 1.5" min="0.1" step="0.1">
+                    <div class="help-icon" data-help="profundidad">?</div>
+                </div>
+            </div>
+            <button class="btn-3d calculate-btn" onclick="calculateFromMeasurements('rectangular')">Calcular Dosis</button>
+        </div>
 
-        function toggleSizeInput(method) {
-            const volumeInput = document.getElementById('volumeInput');
-            const dimensionsInput = document.getElementById('dimensionsInput');
+        <!-- Paso 4b: Medidas circulares -->
+        <div id="step4b" class="step">
+            <h2>Paso 4: Ingresa las medidas de tu piscina redonda</h2>
+            <div class="measurements-grid">
+                <div class="input-group">
+                    <label for="diameter">Diámetro (metros):</label>
+                    <input type="number" id="diameter" placeholder="Ej: 5" min="0.1" step="0.1">
+                    <div class="help-icon" data-help="diametro">?</div>
+                </div>
+                <div class="input-group">
+                    <label for="depth-circ">Profundidad promedio (metros):</label>
+                    <input type="number" id="depth-circ" placeholder="Ej: 1.2" min="0.1" step="0.1">
+                    <div class="help-icon" data-help="profundidad">?</div>
+                </div>
+            </div>
+            <button class="btn-3d calculate-btn" onclick="calculateFromMeasurements('circular')">Calcular Dosis</button>
+        </div>
 
-            if (method === 'volume') {
-                volumeInput.classList.remove('hidden');
-                dimensionsInput.classList.add('hidden');
-            } else {
-                volumeInput.classList.add('hidden');
-                dimensionsInput.classList.remove('hidden');
-            }
-        }
+        <!-- Resultados -->
+        <div id="results" class="step">
+            <h2>Resultados del Cálculo</h2>
+            <div class="results-container">
+                <div class="volume-display">
+                    <h3>Volumen de tu piscina:</h3>
+                    <span id="calculated-volume">0</span> litros
+                </div>
+                <div class="doses-grid">
+                    <div class="dose-card">
+                        <h4>Cloro Granulado</h4>
+                        <div class="dose-amount" id="chlorine-dose">0 g</div>
+                    </div>
+                    <div class="dose-card">
+                        <h4>Sulfato de Cobre</h4>
+                        <div class="dose-amount" id="copper-dose">0 g</div>
+                    </div>
+                    <div class="dose-card">
+                        <h4>Sulfato de Aluminio</h4>
+                        <div class="dose-amount" id="aluminum-dose">0 g</div>
+                    </div>
+                </div>
+                <div class="disclaimer">
+                    <p><strong>Nota importante:</strong> Estas cantidades son aproximadas ya que la dosis real dependerá de muchos factores como la calidad del agua, temperatura, pH, y condiciones ambientales. Esta calculadora es solo una guía para el usuario. Siempre consulte con un profesional para casos específicos.</p>
+                </div>
+                <button class="btn-3d restart-btn" onclick="restartCalculator()">Calcular Nuevamente</button>
+            </div>
+        </div>
 
-        function toggleShapeInputs(shape) {
-            const rectangularInputs = document.getElementById('rectangularInputs');
-            const roundInputs = document.getElementById('roundInputs');
+        <!-- Tooltip para ayuda -->
+        <div id="help-tooltip" class="tooltip">
+            <div class="tooltip-content">
+                <span id="tooltip-text"></span>
+                <button class="tooltip-close" onclick="hideTooltip()">×</button>
+            </div>
+        </div>
+    </div>
 
-            if (shape === 'rectangular') {
-                rectangularInputs.classList.remove('hidden');
-                roundInputs.classList.add('hidden');
-            } else {
-                roundInputs.classList.remove('hidden');
-                rectangularInputs.classList.add('hidden');
-            }
-        }
+    <footer>
+        <p>Hecho por <strong>Industrias Proquin</strong> con ayuda de la IA</p>
+    </footer>
 
-        function calculateDosage() {
-            let volume = 0;
-            const sizeMethod = document.querySelector('input[name="sizeMethod"]:checked');
-            
-            if (!sizeMethod) {
-                // Using a custom modal/alert would be better, but alert is used for simplicity
-                alert('Por favor, selecciona un método para definir el tamaño de la piscina.');
-                return;
-            }
-
-            if (sizeMethod.value === 'volume') {
-                volume = parseFloat(document.getElementById('poolVolume').value);
-            } else {
-                const shape = document.querySelector('input[name="poolShape"]:checked');
-                 if (!shape) {
-                    alert('Por favor, selecciona la forma de la piscina.');
-                    return;
-                }
-
-                if (shape.value === 'rectangular') {
-                    const length = parseFloat(document.getElementById('poolLength').value);
-                    const width = parseFloat(document.getElementById('poolWidth').value);
-                    const depth = parseFloat(document.getElementById('poolDepthRect').value);
-                    if (isNaN(length) || isNaN(width) || isNaN(depth) || length <= 0 || width <= 0 || depth <= 0) {
-                        alert('Por favor, ingresa medidas válidas para la piscina rectangular.');
-                        return;
-                    }
-                    // Volume in m^3 * 1000 to get liters
-                    volume = length * width * depth * 1000; 
-                } else { // round
-                    const diameter = parseFloat(document.getElementById('poolDiameter').value);
-                    const depth = parseFloat(document.getElementById('poolDepthRound').value);
-                    if (isNaN(diameter) || isNaN(depth) || diameter <= 0 || depth <= 0) {
-                        alert('Por favor, ingresa medidas válidas para la piscina redonda.');
-                        return;
-                    }
-                    const radius = diameter / 2;
-                    // Volume = PI * r^2 * depth * 1000
-                    volume = Math.PI * Math.pow(radius, 2) * depth * 1000;
-                }
-            }
-            
-            if (isNaN(volume) || volume <= 0) {
-                alert('El volumen calculado no es válido. Por favor, revisa los datos ingresados.');
-                return;
-            }
-
-            const doses = DOSAGES[state.treatmentType];
-            const volumeInThousands = volume / 1000;
-
-            const cloro = (volumeInThousands * doses.cloro).toFixed(1);
-            const cobre = (volumeInThousands * doses.cobre).toFixed(1);
-            const aluminio = (volumeInThousands * doses.aluminio).toFixed(1);
-
-            displayResults(volume, cloro, cobre, aluminio);
-        }
-
-        function displayResults(volume, cloro, cobre, aluminio) {
-            document.getElementById('finalVolume').innerText = Math.round(volume).toLocaleString('es-ES');
-            document.getElementById('finalTreatment').innerText = state.treatmentType === 'maintenance' ? 'Mantenimiento' : 'Limpieza';
-
-            document.getElementById('cloroResult').innerText = `${cloro} gramos`;
-            document.getElementById('cobreResult').innerText = `${cobre} gramos`;
-            document.getElementById('aluminioResult').innerText = `${aluminio} gramos`;
-            
-            step2.classList.add('hidden');
-            results.classList.remove('hidden');
-            results.classList.add('animate-enter');
-        }
-
-        function resetApp() {
-            state.treatmentType = null;
-            
-            // Reset forms
-            document.querySelectorAll('input[type="number"]').forEach(input => input.value = '');
-            document.querySelectorAll('input[type="radio"]').forEach(radio => radio.checked = false);
-            document.getElementById('inputByVolume').checked = true; // Default check
-            toggleSizeInput('volume');
-            
-            // Remove animation classes
-            step2.classList.remove('animate-enter');
-            results.classList.remove('animate-enter');
-            
-            // Show step 1 and hide others
-            results.classList.add('hidden');
-            step2.classList.add('hidden');
-            step1.classList.remove('hidden');
-        }
-
-    </script>
+    <script src="script.js"></script>
 </body>
 </html>
 
